@@ -1,3 +1,30 @@
+// =====================================================================
+// Automatic Paneer Making Machine (Arduino + 6 relays + servo)
+// ---------------------------------------------------------------------
+// Board:    Arduino
+// Outputs:  6 relay channels (active-LOW: LOW = on, HIGH = off),
+//           servo stirrer
+//
+// Pin map (as defined below):
+//   relay1  D2   heater             relay4  D5   valve open
+//   relay2  D3   green lamp         relay5  D6   press down
+//   relay3  D4   valve close        relay6  D7   press up
+//   servo   D10  stirrer
+//
+// Process sequence (runs once in setup(); loop() only waits):
+//   1. Heater on + servo stirring        wait 5 s (heat milk)
+//   2. Green lamp on 2 s                 -> operator adds vinegar
+//   3. Wait 5 s                          (milk curdles)
+//   4. Valve open 3 s, then wait 6 s     (curd drains to the press)
+//   5. Heater off, wait 2 s
+//   6. Press down 5 s, wait 3 s, press up 5 s, wait 2 s   (1st press)
+//   7. Press down 5 s, wait 3 s, press up 5 s, wait 2 s   (2nd press)
+//   8. Valve close 3 s
+// The delays are shortened for demonstration; real heating takes minutes.
+//
+// Author: Technolokar (Ajay Arjun Mannolkar)
+// =====================================================================
+
 //This code is written by Technolokar and it is used for making the Automatic Panner making Machine 
 
 // Define the relay control pins
